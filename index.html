@@ -69,8 +69,8 @@ details summary{cursor:pointer;font-weight:600;color:#c9d6e3}
   <input id="emp" placeholder="Ex.: Sucalog Diadema">
   <label for="email">Seu e-mail</label>
   <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
-  <label for="email2">Confirme o e-mail</label>
-  <input id="email2" type="email" inputmode="email" placeholder="digite de novo">
+  <div id="conf"><label for="email2">Confirme o e-mail</label>
+  <input id="email2" type="email" inputmode="email" placeholder="digite de novo"></div>
   <p class="warn">⚠️ No e-mail chegam a confirmação, o convite da agenda e o link para cancelar.</p>
   <button class="btn" id="enviar">Reservar</button>
 </div>
@@ -143,6 +143,10 @@ $('data').min=hoje();
 $('data').onchange=mostrarOcupados;
 $('diaint').onchange=()=>{$('horas').style.display=$('diaint').checked?'none':'flex'};
 ['nome','emp','email'].forEach(k=>{try{const v=localStorage.getItem('r_'+k);if(v)$(k).value=v}catch(e){}});
+let salvo='';try{salvo=localStorage.getItem('r_email')||''}catch(e){}
+function precisaConf(){return !salvo||$('email').value.trim().toLowerCase()!==salvo.toLowerCase()}
+function attConf(){$('conf').style.display=precisaConf()?'block':'none'}
+$('email').oninput=attConf;attConf();
 function msg(t,ok){const m=$('msg');m.className='msg '+(ok?'ok':'err');m.textContent=t;m.scrollIntoView({behavior:'smooth',block:'center'})}
 $('enviar').onclick=async()=>{
   const email=$('email').value.trim().toLowerCase(), email2=$('email2').value.trim().toLowerCase();
@@ -154,13 +158,13 @@ $('enviar').onclick=async()=>{
   if(!di&&fim<=ini) return msg('O horário de fim precisa ser depois do início.');
   if($('nome').value.trim().length<2) return msg('Informe seu nome.');
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) return msg('E-mail inválido. Confira.');
-  if(email!==email2) return msg('Os dois e-mails estão diferentes. Confira a digitação.');
+  if(precisaConf()&&email!==email2) return msg('Os dois e-mails estão diferentes. Confira a digitação.');
   const b=$('enviar');b.disabled=true;b.textContent='Reservando…';
   try{
     const d=await call({action:'book',item,data:dia,inicio:ini,fim:fim,nome:$('nome').value.trim(),empresa:$('emp').value.trim(),email});
     if(d.ok){msg('✅ '+d.msg+' Abra o convite e toque em "Sim" para salvar na sua agenda.',true);
       ['nome','emp','email'].forEach(k=>{try{localStorage.setItem('r_'+k,$(k).value.trim())}catch(e){}});
-      $('email2').value='';carregar();}
+      $('email2').value='';salvo=email;attConf();carregar();}
     else msg('❌ '+d.error);
   }catch(e){msg('❌ '+e.message)}
   b.disabled=false;b.textContent='Reservar';
