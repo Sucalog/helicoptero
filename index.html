@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reservas do Grupo</title>
+<meta name="theme-color" content="#0e2a47">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reservas">
+<style>
+html,body{margin:0;min-height:100%;background:#0e2a47;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+h1{margin:0;font-size:24px}
+p{margin:0;color:#c9d6e3;font-size:15px;max-width:340px;line-height:1.4}
+a.btn,summary{display:block;width:100%;max-width:340px;box-sizing:border-box;padding:17px;border-radius:14px;font-size:17px;text-decoration:none;cursor:pointer}
+a.btn{background:#ffc400;color:#0e2a47;font-weight:700}
+a.btn2{background:transparent;color:#fff;border:2px solid #fff;font-weight:600}
+.warn{background:#3a2f00;border:1px solid #ffc400;color:#ffe08a;border-radius:12px;padding:12px;font-size:14px}
+details{width:100%;max-width:340px}
+summary{list-style:none;border:2px solid #7f93a8;color:#c9d6e3;font-weight:600}
+summary::-webkit-details-marker{display:none}
+.box{text-align:left;font-size:14px;color:#c9d6e3;line-height:1.5;padding:12px 4px}
+.box a{color:#ffc400}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.svg" alt="">
+<h1>Reservas do Grupo</h1>
+<p>Cada data aceita só uma reserva, valendo o dia inteiro. Se o dia não aparecer, já está ocupado.</p>
+<a class="btn" href="https://bookings.cloud.microsoft/book/ReservaHelicoptero@sucalog.com.br/">🚁 Reservar Helicóptero</a>
+<a class="btn btn2" href="https://outlook.office365.com/owa/calendar/2e87d6ccbe744826a33eb3cb38a218ce@sucalog.com.br/8f6bbe9489fe49caacb588a594b338e51635797626713622549/calendar.html">📅 Ver datas reservadas</a>
+<details>
+<summary>✏️ Alterar ou cancelar minha reserva</summary>
+<div class="box">
+1. Abra o e-mail de confirmação (remetente <b>Reserva Helicoptero</b>).<br>
+2. Toque em <b>Gerenciar reserva</b> ou <b>Cancelar</b>.<br>
+3. Escolha cancelar ou trocar a data.<br><br>
+Não acha o e-mail? <a href="https://wa.me/?text=Ol%C3%A1%2C%20preciso%20alterar%2Fcancelar%20a%20reserva%20do%20helic%C3%B3ptero%20do%20dia%20___.">Pedir pelo WhatsApp à T.I.</a>
+</div>
+</details>
+<p class="warn">⚠️ Digite seu e-mail com atenção: é nele que chegam a confirmação, o convite da agenda e o link para cancelar. Depois, toque em "Sim" no convite.</p>
+</main>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body>
+</html>
